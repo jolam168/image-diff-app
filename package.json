@@ -1,0 +1,43 @@
+{
+  "name": "image-diff-app",
+  "version": "1.0.0",
+  "description": "Image difference detection app for macOS",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --mac",
+    "cli": "node src/cli.js"
+  },
+  "keywords": ["image", "diff", "comparison", "electron", "macos"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.33.1",
+    "jimp": "^0.22.10"
+  },
+  "build": {
+    "appId": "com.yourcompany.image-diff-app",
+    "productName": "Image Diff",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ]
+  }
+}
